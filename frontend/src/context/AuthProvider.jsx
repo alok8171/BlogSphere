@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }) => {
         console.log(token);
         if (token) {
           const { data } = await axios.get(
-            "http://localhost:4001/api/users/my-profile",
+            "https://blogsphere-a780.onrender.com/api/users/my-profile",
             {
               withCredentials: true,
               headers: {
@@ -40,7 +40,7 @@ export const AuthProvider = ({ children }) => {
     const fetchBlogs = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4001/api/blogs/all-blogs",
+          "https://blogsphere-a780.onrender.com/api/blogs/all-blogs",
           { withCredentials: true }
         );
         console.log(data);

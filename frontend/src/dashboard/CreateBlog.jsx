@@ -57,7 +57,7 @@ function CreateBlog() {
       setAiResult("");
 
       const { data } = await axios.post(
-        "http://localhost:4001/api/ai/writing",
+        "https://blogsphere-a780.onrender.com/api/ai/writing",
         {
           action,
           topic,
@@ -115,7 +115,7 @@ function CreateBlog() {
       setLoading(true);
 
       const { data } = await axios.post(
-        "http://localhost:4001/api/blogs/create",
+        "https://blogsphere-a780.onrender.com/api/blogs/create",
         formData,
         { withCredentials: true }
       );

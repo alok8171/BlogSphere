@@ -11,7 +11,7 @@ function FeedbackManagement() {
   const fetchFeedbacks = async () => {
     try {
       const { data } = await axios.get(
-        "http://localhost:4001/api/interactions/admin/feedback",
+        "https://blogsphere-a780.onrender.com/api/interactions/admin/feedback",
         { withCredentials: true }
       );
 
@@ -41,7 +41,7 @@ function FeedbackManagement() {
       setDeletingId(feedbackId);
 
       const { data } = await axios.delete(
-        `http://localhost:4001/api/interactions/admin/feedback/${feedbackId}`,
+        `https://blogsphere-a780.onrender.com/api/interactions/admin/feedback/${feedbackId}`,
         { withCredentials: true }
       );
 

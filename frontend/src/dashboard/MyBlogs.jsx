@@ -13,7 +13,7 @@ function MyBlogs() {
     const fetchMyBlogs = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4001/api/blogs/my-blog",
+          "https://blogsphere-a780.onrender.com/api/blogs/my-blog",
           { withCredentials: true }
         );
 
@@ -40,7 +40,7 @@ function MyBlogs() {
       setDeletingId(id);
 
       const { data } = await axios.delete(
-        `http://localhost:4001/api/blogs/delete/${id}`,
+        `https://blogsphere-a780.onrender.com/api/blogs/delete/${id}`,
         { withCredentials: true }
       );
 

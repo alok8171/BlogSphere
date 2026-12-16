@@ -13,7 +13,7 @@ function Creators() {
       setError("");
 
       const { data } = await axios.get(
-        "http://localhost:4001/api/users/admins",
+        "https://blogsphere-a780.onrender.com/api/users/admins",
         { withCredentials: true }
       );
 

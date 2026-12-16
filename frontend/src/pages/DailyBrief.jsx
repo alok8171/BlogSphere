@@ -4,7 +4,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 
-const API = "http://localhost:4001/api";
+const API = "https://blogsphere-a780.onrender.com/api";
 
 function DailyBrief() {
   const [briefs, setBriefs] = useState([]);

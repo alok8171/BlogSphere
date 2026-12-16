@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
-const API = "http://localhost:4001/api";
+const API = "https://blogsphere-a780.onrender.com/api";
 
 function Detail() {
   const { id } = useParams();
