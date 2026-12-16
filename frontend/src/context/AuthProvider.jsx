@@ -11,32 +11,22 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const fetchProfile = async () => {
-      try {
-        // token should be let type variable because its value will change in every login. (in backend also)
-        let token = localStorage.getItem("jwt"); // Retrieve the token directly from the localStorage (Go to login.jsx)
-        console.log(token);
-        if (token) {
-          const { data } = await axios.get(
-            "https://blogsphere-a780.onrender.com/api/users/my-profile",
-            {
-              withCredentials: true,
-              headers: {
-                "Content-Type": "application/json",
-              },
-            }
-          );
-          console.log(data.user);
-          setProfile(data.user);
-          setIsAuthenticated(true);
-        }
-      } catch (error) {
-        console.log(error);
+  try {
+    const { data } = await axios.get(
+      "https://blogsphere-a780.onrender.com/api/users/my-profile",
+      {
+        withCredentials: true,
       }
-      finally{
-        setAuthLoading(false);
-      }
-    };
+    );
 
+    setProfile(data.user);
+    setIsAuthenticated(true);
+  } catch (error) {
+    console.log("Profile fetch error:", error.response?.data || error.message);
+  } finally {
+    setAuthLoading(false);
+  }
+};
     const fetchBlogs = async () => {
       try {
         const { data } = await axios.get(
