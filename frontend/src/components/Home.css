@@ -1,0 +1,573 @@
+
+/* CilliBlog Homepage - Hero */
+
+.cb-container {
+  width: min(1380px, 90%);
+  margin: 0 auto;
+}
+
+.cb-hero {
+  background: #f5f2ec;
+  color: #24231f;
+  padding: 75px 0 35px;
+}
+
+.cb-hero-loading {
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  color: #81796e;
+}
+
+.cb-hero-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid #ded8ce;
+}
+
+.cb-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #9b704f;
+  margin-bottom: 20px;
+}
+
+.cb-hero-intro h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -3px;
+  margin: 0;
+}
+
+.cb-hero-intro h1 span {
+  color: #a47758;
+  font-style: italic;
+}
+
+.cb-hero-description {
+  max-width: 360px;
+  color: #716d66;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 8px;
+}
+
+.cb-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  gap: 38px;
+  padding: 38px 0;
+}
+
+.cb-featured-story {
+  position: relative;
+  display: block;
+  min-height: 490px;
+  overflow: hidden;
+  color: white;
+  background: #292722;
+  text-decoration: none;
+}
+
+.cb-featured-story img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.cb-featured-story:hover img {
+  transform: scale(1.045);
+}
+
+.cb-featured-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 25%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+}
+
+.cb-featured-content {
+  position: absolute;
+  left: 38px;
+  right: 30px;
+  bottom: 35px;
+  z-index: 2;
+}
+
+.cb-category {
+  display: inline-block;
+  color: #e8c29f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cb-featured-content h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 49px);
+  line-height: 1.1;
+  margin: 14px 0;
+}
+
+.cb-featured-content p {
+  font-size: 13px;
+  color: #e8e5df;
+}
+
+.cb-read-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #d8b18e;
+  color: #f1d3b5;
+  font-size: 13px;
+}
+
+.cb-editors-picks {
+  display: flex;
+  flex-direction: column;
+}
+
+.cb-picks-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #ded8ce;
+}
+
+.cb-picks-heading h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.cb-picks-heading span {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #999087;
+}
+
+.cb-pick-item {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr) 25px;
+  align-items: center;
+  gap: 16px;
+  padding: 21px 0;
+  border-bottom: 1px solid #ded8ce;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cb-pick-item img {
+  width: 105px;
+  height: 91px;
+  object-fit: cover;
+  background: #e4ded4;
+}
+
+.cb-pick-info span {
+  font-size: 9px;
+  font-weight: 700;
+  color: #9b704f;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+}
+
+.cb-pick-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 7px 0;
+  line-height: 1.4;
+}
+
+.cb-pick-info p {
+  font-size: 11px;
+  color: #89837a;
+}
+
+.cb-pick-number {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #aaa198;
+  font-size: 13px;
+}
+
+.cb-pick-item:hover h3 {
+  color: #a47758;
+}
+
+.cb-explore-link {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 23px;
+  color: #966d4e;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cb-hero-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 0 0;
+  border-top: 1px solid #ded8ce;
+  color: #9b958c;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .cb-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cb-featured-story {
+    min-height: 430px;
+  }
+
+  .cb-hero-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cb-hero-description {
+    max-width: 550px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cb-container {
+    width: 92%;
+  }
+
+  .cb-hero {
+    padding-top: 48px;
+  }
+
+  .cb-hero-intro {
+    padding-bottom: 30px;
+  }
+
+  .cb-hero-intro h1 {
+    font-size: 51px;
+    letter-spacing: -2px;
+  }
+
+  .cb-hero-description {
+    font-size: 14px;
+  }
+
+  .cb-hero-grid {
+    padding: 25px 0;
+    gap: 30px;
+  }
+
+  .cb-featured-story {
+    min-height: 360px;
+  }
+
+  .cb-featured-content {
+    left: 22px;
+    bottom: 24px;
+  }
+
+  .cb-featured-content h2 {
+    font-size: 32px;
+  }
+
+  .cb-pick-item {
+    grid-template-columns: 82px minmax(0, 1fr) 20px;
+    gap: 12px;
+  }
+
+  .cb-pick-item img {
+    width: 82px;
+    height: 78px;
+  }
+
+  .cb-pick-info h3 {
+    font-size: 14px;
+  }
+
+  .cb-hero-footer {
+    flex-direction: column;
+    font-size: 8px;
+  }
+}
+
+
+.devotional-section {
+  background: #f8f6f1;
+  padding: 75px 0 85px;
+}
+
+.devotional-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.devotional-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 4vw, 52px);
+  color: #25231f;
+}
+
+.devotional-heading h2 span {
+  color: #a47758;
+  font-style: italic;
+}
+
+.devotional-description {
+  color: #77736d;
+  margin-top: 12px;
+  max-width: 550px;
+  line-height: 1.8;
+}
+
+.devotional-view-all {
+  color: #9b6b4b;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.devotional-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.devotional-card {
+  background: #fff;
+  border: 1px solid #e8e2d9;
+  overflow: hidden;
+}
+
+.devotional-image {
+  height: 230px;
+  position: relative;
+  overflow: hidden;
+  background: #e5dfd5;
+}
+
+.devotional-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.devotional-card:hover .devotional-image img {
+  transform: scale(1.06);
+}
+
+.devotional-image span {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: #f8f6f1;
+  color: #8d6448;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  padding: 8px 11px;
+}
+
+.devotional-card-content {
+  padding: 20px;
+}
+
+.devotional-card-content p {
+  color: #a47758;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  margin-bottom: 10px;
+}
+
+.devotional-card-content h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  color: #25231f;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.devotional-card-content > span {
+  color: #8c6d53;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .devotional-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .devotional-heading {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .devotional-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .devotional-image {
+    height: 250px;
+  }
+}
+
+
+.creator-section {
+  background: #eeeae2;
+  padding: 80px 0 90px;
+}
+
+.creator-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 42px;
+}
+
+.creator-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 4vw, 52px);
+  color: #25231f;
+}
+
+.creator-heading h2 span {
+  color: #a47758;
+  font-style: italic;
+}
+
+.creator-description {
+  color: #77736d;
+  max-width: 540px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+.creator-view-all {
+  color: #9b6b4b;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.creator-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.creator-card {
+  background: #faf9f6;
+  border: 1px solid #e2dcd2;
+  padding: 25px;
+  text-align: center;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.creator-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(50, 40, 30, .08);
+}
+
+.creator-number {
+  text-align: left;
+  color: #a47758;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.creator-avatar {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e7ded2;
+  margin: 28px auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #eeeae2;
+}
+
+.creator-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.creator-avatar span {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  color: #8c6d53;
+}
+
+.creator-card h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: #25231f;
+  overflow-wrap: anywhere;
+}
+
+.creator-role {
+  color: #8b8176;
+  font-size: 12px;
+  margin-top: 7px;
+  text-transform: capitalize;
+}
+
+.creator-card-bottom {
+  border-top: 1px solid #e8e2d9;
+  margin-top: 25px;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  color: #9b6b4b;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .creator-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .creator-heading {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .creator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .creator-card {
+    padding: 22px;
+  }
+}

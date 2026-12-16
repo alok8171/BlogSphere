@@ -1,0 +1,17 @@
+node_modules/
+**/node_modules/
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+dist/
+build/
+.git-tutorial-backup/
+
+Blog Post Data/
+
+Blog Post Data
+
+backend/seedBlogs.js
