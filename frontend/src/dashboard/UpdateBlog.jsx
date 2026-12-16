@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import axios from "axios";
 import React, { useEffect, useState } from "react";
@@ -43,7 +44,7 @@ function UpdateBlog() {
     const fetchBlog = async () => {
       try {
         const { data } = await axios.get(
-          `https://blogsphere-a780.onrender.com/api/blogs/single-blog/${id}`,
+          `${API_URL}/api/blogs/single-blog/${id}`,
           { withCredentials: true }
         );
 
@@ -112,7 +113,7 @@ function UpdateBlog() {
       setUpdating(true);
 
       const { data } = await axios.put(
-        `https://blogsphere-a780.onrender.com/api/blogs/update/${id}`,
+        `${API_URL}/api/blogs/update/${id}`,
         formData,
         {
           withCredentials: true,

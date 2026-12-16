@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
@@ -11,7 +12,7 @@ function FeedbackManagement() {
   const fetchFeedbacks = async () => {
     try {
       const { data } = await axios.get(
-        "https://blogsphere-a780.onrender.com/api/interactions/admin/feedback",
+        `${API_URL}/api/interactions/admin/feedback`,
         { withCredentials: true }
       );
 
@@ -41,7 +42,7 @@ function FeedbackManagement() {
       setDeletingId(feedbackId);
 
       const { data } = await axios.delete(
-        `https://blogsphere-a780.onrender.com/api/interactions/admin/feedback/${feedbackId}`,
+        `${API_URL}/api/interactions/admin/feedback/${feedbackId}`,
         { withCredentials: true }
       );
 

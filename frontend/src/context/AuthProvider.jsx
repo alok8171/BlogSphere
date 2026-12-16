@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import axios from "axios";
 import React, { createContext, useContext, useEffect, useState } from "react";
 
@@ -13,7 +14,7 @@ export const AuthProvider = ({ children }) => {
     const fetchProfile = async () => {
   try {
     const { data } = await axios.get(
-      "https://blogsphere-a780.onrender.com/api/users/my-profile",
+      `${API_URL}/api/users/my-profile`,
       {
         withCredentials: true,
       }
@@ -30,7 +31,7 @@ export const AuthProvider = ({ children }) => {
     const fetchBlogs = async () => {
       try {
         const { data } = await axios.get(
-          "https://blogsphere-a780.onrender.com/api/blogs/all-blogs",
+          `${API_URL}/api/blogs/all-blogs`,
           { withCredentials: true }
         );
         console.log(data);

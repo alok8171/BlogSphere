@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import axios from "axios";
 import React, { useState } from "react";
@@ -18,7 +19,7 @@ function Login() {
 
     try {
       const { data } = await axios.post(
-        "https://blogsphere-a780.onrender.com/api/users/login",
+        `${API_URL}/api/users/login`,
         { email, password, role },
         {
           withCredentials: true,

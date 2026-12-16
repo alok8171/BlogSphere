@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import axios from "axios";
 import { useAuth } from "../context/AuthProvider";
@@ -5,7 +6,7 @@ import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
-const API = "https://blogsphere-a780.onrender.com/api";
+const API = `${API_URL}/api`;
 
 function Detail() {
   const { id } = useParams();

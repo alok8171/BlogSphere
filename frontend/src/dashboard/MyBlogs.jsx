@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import axios from "axios";
 import React, { useEffect, useState } from "react";
@@ -13,7 +14,7 @@ function MyBlogs() {
     const fetchMyBlogs = async () => {
       try {
         const { data } = await axios.get(
-          "https://blogsphere-a780.onrender.com/api/blogs/my-blog",
+          `${API_URL}/api/blogs/my-blog`,
           { withCredentials: true }
         );
 
@@ -40,7 +41,7 @@ function MyBlogs() {
       setDeletingId(id);
 
       const { data } = await axios.delete(
-        `https://blogsphere-a780.onrender.com/api/blogs/delete/${id}`,
+        `${API_URL}/api/blogs/delete/${id}`,
         { withCredentials: true }
       );
 

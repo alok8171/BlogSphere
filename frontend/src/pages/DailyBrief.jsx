@@ -1,10 +1,11 @@
+import { API_URL } from "../config";
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 
-const API = "https://blogsphere-a780.onrender.com/api";
+const API = `${API_URL}/api`;
 
 function DailyBrief() {
   const [briefs, setBriefs] = useState([]);

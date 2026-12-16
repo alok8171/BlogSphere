@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
@@ -35,7 +36,7 @@ function Navbar() {
 
     try {
       const { data } = await axios.get(
-        "https://blogsphere-a780.onrender.com/api/users/logout",
+        `${API_URL}/api/users/logout`,
         { withCredentials: true }
       );
 

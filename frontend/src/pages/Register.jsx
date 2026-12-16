@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import axios from "axios";
 import React, { useState } from "react";
@@ -43,7 +44,7 @@ function Register() {
 
     try {
       const { data } = await axios.post(
-        "https://blogsphere-a780.onrender.com/api/users/register",
+        `${API_URL}/api/users/register`,
         formData,
         {
           withCredentials: true,

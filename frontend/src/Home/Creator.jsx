@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import axios from "axios";
 import React, { useEffect, useState } from "react";
@@ -11,7 +12,7 @@ function Creator() {
     const fetchAdmins = async () => {
       try {
         const { data } = await axios.get(
-          "https://blogsphere-a780.onrender.com/api/users/admins",
+          `${API_URL}/api/users/admins`,
           { withCredentials: true }
         );
 

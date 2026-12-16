@@ -35,12 +35,10 @@ function App() {
     "/register",
   ].includes(location.pathname);
 
-  const { blogs, isAuthenticated } = useAuth();
+  const { blogs, isAuthenticated, authLoading } = useAuth();
 
-  let token = localStorage.getItem("jwt");
-
-  console.log(blogs);
-  console.log(isAuthenticated);
+  console.log("Blogs:", blogs);
+  console.log("Authenticated:", isAuthenticated);
 
   return (
     <div>
@@ -49,12 +47,19 @@ function App() {
       <Routes>
         <Route
           path="/"
-          element={token ? <Home /> : <Navigate to="/login" />}
+          element={
+            authLoading ? (
+              <div>Loading...</div>
+            ) : isAuthenticated ? (
+              <Home />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
         />
 
         <Route path="/blogs" element={<Blogs />} />
 
-        {/* Daily Brief Page */}
         <Route path="/daily-brief" element={<DailyBrief />} />
 
         <Route path="/about" element={<About />} />
@@ -66,13 +71,10 @@ function App() {
 
         <Route path="/dashboard" element={<Dashboard />} />
 
-        {/* Single Blog Page */}
         <Route path="/blog/:id" element={<Detail />} />
 
-        {/* Update Blog Page */}
         <Route path="/blog/update/:id" element={<UpdateBlog />} />
 
-        {/* Universal Route */}
         <Route path="*" element={<NotFound />} />
       </Routes>
 

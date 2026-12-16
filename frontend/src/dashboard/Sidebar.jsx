@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import React, { useState } from "react";
 import { useAuth } from "../context/AuthProvider";
@@ -29,7 +30,7 @@ function Sidebar({ component, setComponent }) {
 
     try {
       const { data } = await axios.get(
-        "https://blogsphere-a780.onrender.com/api/users/logout",
+        `${API_URL}/api/users/logout`,
         { withCredentials: true }
       );
 

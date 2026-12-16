@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 
 import axios from "axios";
 import React, { useState } from "react";
@@ -57,7 +58,7 @@ function CreateBlog() {
       setAiResult("");
 
       const { data } = await axios.post(
-        "https://blogsphere-a780.onrender.com/api/ai/writing",
+        `${API_URL}/api/ai/writing`,
         {
           action,
           topic,
@@ -115,7 +116,7 @@ function CreateBlog() {
       setLoading(true);
 
       const { data } = await axios.post(
-        "https://blogsphere-a780.onrender.com/api/blogs/create",
+        `${API_URL}/api/blogs/create`,
         formData,
         { withCredentials: true }
       );
