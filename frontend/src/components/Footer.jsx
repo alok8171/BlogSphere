@@ -123,9 +123,10 @@ const Footer = () => {
         </div>
       </footer>
       <div className=" container mx-auto  flex flex-col md:flex-row justify-between items-center">
-        <div className="text-xl font-semibold hidden md:flex">
-          Cilli<span className="text-blue-500 font-bold">Blog</span>
-        </div>
+       <div className="text-2xl font-bold tracking-tight hidden md:flex">
+  <span className="text-gray-900">Blog</span>
+  <span className="text-sky-500">Sphere</span>
+</div>
         <div className="text-gray-400 text-sm hidden md:flex">
           <p>&copy; 2026 PVT. LTD. All rights reserved</p>
         </div>

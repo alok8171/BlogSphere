@@ -1,3 +1,4 @@
+
 import axios from "axios";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
@@ -5,8 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthProvider";
 
 function Register() {
-  const { isAuthenticated, setIsAuthenticated, setProfile } = useAuth();
-
+  const { setIsAuthenticated, setProfile } = useAuth();
   const navigateTo = useNavigate();
 
   const [name, setName] = useState("");
@@ -19,18 +19,19 @@ function Register() {
   const [photoPreview, setPhotoPreview] = useState("");
 
   const changePhotoHandler = (e) => {
-    console.log(e);
     const file = e.target.files[0];
+    if (!file) return;
+
+    setPhoto(file);
+
     const reader = new FileReader();
     reader.readAsDataURL(file);
-    reader.onload = () => {
-      setPhotoPreview(reader.result);
-      setPhoto(file);
-    };
+    reader.onload = () => setPhotoPreview(reader.result);
   };
 
   const handleRegister = async (e) => {
     e.preventDefault();
+
     const formData = new FormData();
     formData.append("name", name);
     formData.append("email", email);
@@ -39,22 +40,23 @@ function Register() {
     formData.append("role", role);
     formData.append("education", education);
     formData.append("photo", photo);
+
     try {
       const { data } = await axios.post(
         "http://localhost:4001/api/users/register",
         formData,
         {
           withCredentials: true,
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
+          headers: { "Content-Type": "multipart/form-data" },
         }
       );
-      console.log(data);
-      localStorage.setItem("jwt", data.token); // storing token in localStorage so that if user refreshed the page it will not redirect again in login
+
+      localStorage.setItem("jwt", data.token);
       toast.success(data.message || "User registered successfully");
+
       setProfile(data.user);
       setIsAuthenticated(true);
+
       setName("");
       setEmail("");
       setPhone("");
@@ -63,111 +65,174 @@ function Register() {
       setEducation("");
       setPhoto("");
       setPhotoPreview("");
+
       navigateTo("/");
     } catch (error) {
-  console.error("Registration Error:", error);
+      console.error("Registration Error:", error);
 
-  const message =
-    error.response?.data?.message ||
-    error.message ||
-    "Registration failed. Please try again.";
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        "Registration failed. Please try again.";
 
-  toast.error(message);
-}
+      toast.error(message);
+    }
   };
 
   return (
-    <div>
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div className="w-full max-w-md bg-white shadow-md rounded-lg p-8">
-          <form onSubmit={handleRegister}>
-            <div className="font-semibold text-xl items-center text-center">
-              Cilli<span className="text-blue-500">Blog</span>
-            </div>
-            <h1 className="text-xl font-semibold mb-6">Register</h1>
-            <select
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="w-full p-2 mb-4 border rounded-md"
-            >
-              <option value="">Select Role</option>
-              <option value="user">user</option>
-              <option value="admin">admin</option>
-            </select>
-            <div className="mb-4">
-              <input
-                type="text"
-                placeholder="Your Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full p-2  border rounded-md"
-              />
-            </div>
-            <div className="mb-4">
-              <input
-                type="email"
-                placeholder="Your Email Address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full p-2  border rounded-md"
-              />
-            </div>
-            <div className="mb-4">
-              <input
-                type="number"
-                placeholder="Your Phone Number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full p-2  border rounded-md"
-              />
-            </div>
-            <div className="mb-4">
-              <input
-                type="password"
-                placeholder="Your Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full p-2  border rounded-md"
-              />
-            </div>
-            <select
-              value={education}
-              onChange={(e) => setEducation(e.target.value)}
-              className="w-full p-2 mb-4 border rounded-md"
-            >
-              <option value="">Select Your Education</option>
-              <option value="BCA ">BCA</option>
-              <option value="MCA ">MCA</option>
-              <option value="MBA ">MBA</option>
-              <option value="BBA ">BBA</option>
-            </select>
-            <div className="flex items-center mb-4">
-              <div className="photo w-20 h-20 mr-4">
-                <img
-                  src={photoPreview ? `${photoPreview}` : "photo"}
-                  alt="photo"
-                />
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
+      <div className="w-full max-w-lg bg-white rounded-xl shadow-lg border border-slate-100 p-7 sm:p-9">
+
+        {/* Brand */}
+        <Link to="/" className="block text-center mb-8">
+          <span className="text-3xl font-bold tracking-tight text-slate-900">
+            Blog<span className="text-sky-500">Sphere</span>
+          </span>
+          <p className="text-xs text-slate-400 tracking-widest mt-1">
+            STORIES BEYOND LIMITS
+          </p>
+        </Link>
+
+        <form onSubmit={handleRegister}>
+          <h1 className="text-2xl font-bold text-slate-800 mb-2">
+            Create Your Account
+          </h1>
+          <p className="text-sm text-slate-500 mb-7">
+            Join BlogSphere and start sharing your stories.
+          </p>
+
+          <label className="block text-sm font-medium text-slate-700 mb-2">
+            Select Role
+          </label>
+          <select
+            required
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+            className="w-full p-3 mb-5 border border-slate-200 rounded-lg bg-white outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+          >
+            <option value="">Select Role</option>
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
+              Full Name
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="Enter your name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+            />
+          </div>
+
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
+              Email Address
+            </label>
+            <input
+              type="email"
+              required
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+            />
+          </div>
+
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
+              Phone Number
+            </label>
+            <input
+              type="number"
+              required
+              placeholder="Enter your phone number"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+            />
+          </div>
+
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
+              Password
+            </label>
+            <input
+              type="password"
+              required
+              placeholder="Create a password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+            />
+          </div>
+
+          <label className="block text-sm font-medium text-slate-700 mb-2">
+            Education
+          </label>
+          <select
+            required
+            value={education}
+            onChange={(e) => setEducation(e.target.value)}
+            className="w-full p-3 mb-5 border border-slate-200 rounded-lg bg-white outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+          >
+            <option value="">Select Your Education</option>
+            <option value="BCA ">BCA</option>
+            <option value="MCA ">MCA</option>
+            <option value="MBA ">MBA</option>
+            <option value="BBA ">BBA</option>
+          </select>
+
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-slate-700 mb-3">
+              Profile Photo
+            </label>
+
+            <div className="flex items-center gap-4">
+              <div className="w-20 h-20 rounded-full overflow-hidden bg-sky-50 border border-sky-100 flex items-center justify-center shrink-0">
+                {photoPreview ? (
+                  <img
+                    src={photoPreview}
+                    alt="Profile preview"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <span className="text-sky-500 text-2xl font-bold">
+                    +
+                  </span>
+                )}
               </div>
+
               <input
                 type="file"
+                accept="image/*"
                 onChange={changePhotoHandler}
-                className="w-full p-2  border rounded-md"
+                className="w-full text-sm p-2 border border-slate-200 rounded-lg file:mr-3 file:border-0 file:bg-sky-50 file:text-sky-700 file:px-3 file:py-2 file:rounded-md"
               />
             </div>
-            <p className="text-center mb-4">
-              Already registered?{" "}
-              <Link to={"/login"} className="text-blue-600">
-                Login Now
-              </Link>
-            </p>
-            <button
-              type="submit"
-              className="w-full p-2 bg-blue-500 hover:bg-blue-800 duration-300 rounded-md text-white"
+          </div>
+
+          <p className="text-center text-sm text-slate-600 mb-6">
+            Already registered?{" "}
+            <Link
+              to="/login"
+              className="text-sky-600 font-semibold hover:text-sky-700"
             >
-              Register
-            </button>
-          </form>
-        </div>
+              Login Now
+            </Link>
+          </p>
+
+          <button
+            type="submit"
+            className="w-full p-3 bg-sky-500 hover:bg-sky-600 duration-300 rounded-lg text-white font-semibold shadow-sm"
+          >
+            Create Account
+          </button>
+        </form>
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ function Hero() {
       <div className="cb-container">
         <div className="cb-hero-intro">
           <div>
-            <p className="cb-eyebrow">THE CILLIBLOG JOURNAL</p>
+            <p className="cb-eyebrow">THE BLOGSPHERE JOURNAL</p>
             <h1>
               Stories worth
               <br />

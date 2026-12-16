@@ -59,7 +59,7 @@ function Creators() {
 
             <p className="text-gray-600 mt-4 max-w-xl text-base sm:text-lg leading-relaxed">
               Discover the people who contribute ideas, perspectives
-              and stories to the CilliBlog community.
+              and stories to the BlogSphere community.
             </p>
           </div>
 
@@ -153,7 +153,7 @@ function CreatorCard({ creator, getInitials }) {
         <div className="absolute inset-0 bg-gradient-to-br from-[#d9c9b8] via-[#b99c82] to-[#786756]" />
 
         <div className="absolute top-5 left-6 text-white/80 text-xs tracking-[0.2em] uppercase">
-          CilliBlog Community
+          BlogSphere Community
         </div>
 
         <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-black/15 to-transparent" />
@@ -215,7 +215,7 @@ function CreatorCard({ creator, getInitials }) {
 
         <div className="mt-6 pt-4 border-t border-[#eeeae3] flex items-center justify-between">
           <span className="text-xs text-gray-400 tracking-wide">
-            CilliBlog Contributor
+            BlogSphere Contributor
           </span>
           <span className="text-[#a47758] text-lg group-hover:translate-x-1 transition-transform">
             →

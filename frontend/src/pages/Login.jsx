@@ -1,3 +1,4 @@
+
 import axios from "axios";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
@@ -5,9 +6,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthProvider";
 
 function Login() {
-  const { isAuthenticated, setIsAuthenticated, setProfile } = useAuth();
-
+  const { setIsAuthenticated, setProfile } = useAuth();
   const navigateTo = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("");
@@ -21,17 +22,15 @@ function Login() {
         { email, password, role },
         {
           withCredentials: true,
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
         }
       );
-      console.log(data);
-      // Store the token in localStorage
-      localStorage.setItem("jwt", data.token); // storing token in localStorage so that if user refreshed the page it will not redirect again in login
-      toast.success(data.message || "User Logined successfully", {
+
+      localStorage.setItem("jwt", data.token);
+      toast.success(data.message || "User logged in successfully", {
         duration: 3000,
       });
+
       setProfile(data.user);
       setIsAuthenticated(true);
       setEmail("");
@@ -41,67 +40,93 @@ function Login() {
     } catch (error) {
       console.log(error);
       toast.error(
-        error.response.data.message || "Please fill the required fields",
-        {
-          duration: 3000,
-        }
+        error.response?.data?.message || "Please fill the required fields",
+        { duration: 3000 }
       );
     }
   };
 
   return (
-    <div>
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div className="w-full max-w-md bg-white shadow-md rounded-lg p-8">
-          <form onSubmit={handleLogin}>
-            <div className="font-semibold text-xl items-center text-center">
-              Cilli<span className="text-blue-500">Blog</span>
-            </div>
-            <h1 className="text-xl font-semibold mb-6">Login</h1>
-            <select
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="w-full p-2 mb-4 border rounded-md"
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
+      <div className="w-full max-w-md bg-white rounded-xl shadow-lg border border-slate-100 p-7 sm:p-9">
+
+        {/* Brand */}
+        <Link to="/" className="block text-center mb-8">
+          <span className="text-3xl font-bold tracking-tight text-slate-900">
+            Blog<span className="text-sky-500">Sphere</span>
+          </span>
+          <p className="text-xs text-slate-400 tracking-widest mt-1">
+            STORIES BEYOND LIMITS
+          </p>
+        </Link>
+
+        <form onSubmit={handleLogin}>
+          <h1 className="text-2xl font-bold text-slate-800 mb-2">
+            Welcome Back!
+          </h1>
+          <p className="text-sm text-slate-500 mb-7">
+            Sign in to continue your blogging journey.
+          </p>
+
+          <label className="block text-sm font-medium text-slate-700 mb-2">
+            Select Role
+          </label>
+          <select
+            required
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+            className="w-full p-3 mb-5 border border-slate-200 rounded-lg bg-white outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+          >
+            <option value="">Select Role</option>
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <div className="mb-5">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
+              Email Address
+            </label>
+            <input
+              type="email"
+              required
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+            />
+          </div>
+
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
+              Password
+            </label>
+            <input
+              type="password"
+              required
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+            />
+          </div>
+
+          <p className="text-center text-sm text-slate-600 mb-6">
+            New User?{" "}
+            <Link
+              to="/register"
+              className="text-sky-600 font-semibold hover:text-sky-700"
             >
-              <option value="">Select Role</option>
-              <option value="user">user</option>
-              <option value="admin">admin</option>
-            </select>
+              Register Now
+            </Link>
+          </p>
 
-            <div className="mb-4">
-              <input
-                type="email"
-                placeholder="Your Email Address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full p-2  border rounded-md"
-              />
-            </div>
-
-            <div className="mb-4">
-              <input
-                type="password"
-                placeholder="Your Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full p-2  border rounded-md"
-              />
-            </div>
-
-            <p className="text-center mb-4">
-              New User?{" "}
-              <Link to={"/register"} className="text-blue-600">
-                Register Now
-              </Link>
-            </p>
-            <button
-              type="submit"
-              className="w-full p-2 bg-blue-500 hover:bg-blue-800 duration-300 rounded-md text-white"
-            >
-              Login
-            </button>
-          </form>
-        </div>
+          <button
+            type="submit"
+            className="w-full p-3 bg-red-600 hover:bg-red-700 duration-300 rounded-lg text-white font-semibold shadow-sm"
+          >
+            Login
+          </button>
+        </form>
       </div>
     </div>
   );

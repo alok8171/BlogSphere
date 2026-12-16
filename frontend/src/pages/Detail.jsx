@@ -1,5 +1,6 @@
 
 import axios from "axios";
+import { useAuth } from "../context/AuthProvider";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
@@ -9,6 +10,8 @@ const API = "http://localhost:4001/api";
 function Detail() {
   const { id } = useParams();
   const navigate = useNavigate();
+
+  const { profile, isAuthenticated, authLoading } = useAuth();
 
   const [blogs, setblogs] = useState({});
   const [summary, setSummary] = useState("");
@@ -20,6 +23,19 @@ function Detail() {
 
   const [recommendations, setRecommendations] = useState([]);
   const [recommendationLoading, setRecommendationLoading] = useState(false);
+
+  // Like states
+  const [liked, setLiked] = useState(false);
+  const [likesCount, setLikesCount] = useState(0);
+
+  // Comment states
+  const [comments, setComments] = useState([]);
+  const [commentText, setCommentText] = useState("");
+  const [commentLoading, setCommentLoading] = useState(false);
+
+  // Feedback states
+  const [feedback, setFeedback] = useState("");
+  const [feedbackLoading, setFeedbackLoading] = useState(false);
 
   useEffect(() => {
     let isActive = true;
@@ -39,6 +55,8 @@ function Detail() {
         if (isActive) toast.error("Unable to load blog");
       }
     };
+
+
 
     const fetchRecommendations = async () => {
       try {
@@ -65,6 +83,7 @@ function Detail() {
       }
     };
 
+
     setblogs({});
     setSummary("");
     setChat([]);
@@ -78,6 +97,49 @@ function Detail() {
       isActive = false;
     };
   }, [id]);
+
+  // Fetch public comments and the logged-in user's like status
+  useEffect(() => {
+    if (authLoading) return;
+
+    let isActive = true;
+
+    const fetchInteractions = async () => {
+      try {
+        const { data } = await axios.get(
+          `${API}/interactions/comments/${id}`,
+          { withCredentials: true }
+        );
+        if (isActive) setComments(data.comments || []);
+      } catch (error) {
+        console.error("Comments Error:", error);
+      }
+
+      if (isAuthenticated) {
+        try {
+          const { data } = await axios.get(
+            `${API}/interactions/likes/${id}`,
+            { withCredentials: true }
+          );
+          if (isActive) {
+            setLiked(data.liked);
+            setLikesCount(data.likesCount);
+          }
+        } catch (error) {
+          console.error("Like Details Error:", error);
+        }
+      } else if (isActive) {
+        setLiked(false);
+        setLikesCount(0);
+      }
+    };
+
+    fetchInteractions();
+
+    return () => {
+      isActive = false;
+    };
+  }, [id, isAuthenticated, authLoading]);
 
   const handleSummarize = async () => {
     try {
@@ -147,6 +209,144 @@ function Detail() {
     "What are the key takeaways?",
     "Give me a real-world example.",
   ];
+   // Fetch Like Details
+const fetchLikeDetails = async () => {
+  if (!isAuthenticated) return;
+
+  try {
+    const { data } = await axios.get(
+      `${API}/interactions/likes/${id}`,
+      { withCredentials: true }
+    );
+
+    setLiked(data.liked);
+    setLikesCount(data.likesCount);
+  } catch (error) {
+    console.error("Like Details Error:", error);
+  }
+};
+
+// Fetch Comments
+const fetchComments = async () => {
+  try {
+    const { data } = await axios.get(
+      `${API}/interactions/comments/${id}`,
+      { withCredentials: true }
+    );
+
+    setComments(data.comments || []);
+  } catch (error) {
+    console.error("Comments Error:", error);
+  }
+};
+
+// Like / Unlike
+const handleLike = async () => {
+  if (!isAuthenticated) {
+    toast.error("Please login to like this blog");
+    navigate("/login");
+    return;
+  }
+
+  try {
+    const { data } = await axios.post(
+      `${API}/interactions/like/${id}`,
+      {},
+      { withCredentials: true }
+    );
+
+    setLiked(data.liked);
+    setLikesCount(data.likesCount);
+  } catch (error) {
+    toast.error(error.response?.data?.message || "Unable to like blog");
+  }
+};
+
+// Add Comment
+const handleAddComment = async (event) => {
+  event.preventDefault();
+
+  if (!isAuthenticated) {
+    toast.error("Please login to comment");
+    navigate("/login");
+    return;
+  }
+
+  if (!commentText.trim()) {
+    toast.error("Please write a comment");
+    return;
+  }
+
+  try {
+    setCommentLoading(true);
+
+    await axios.post(
+      `${API}/interactions/comment/${id}`,
+      { content: commentText },
+      { withCredentials: true }
+    );
+
+    setCommentText("");
+    toast.success("Comment added!");
+    fetchComments();
+  } catch (error) {
+    toast.error(error.response?.data?.message || "Unable to add comment");
+  } finally {
+    setCommentLoading(false);
+  }
+};
+
+// Delete Comment
+const handleDeleteComment = async (commentId) => {
+  try {
+    await axios.delete(
+      `${API}/interactions/comment/${commentId}`,
+      { withCredentials: true }
+    );
+
+    setComments((previous) =>
+      previous.filter((comment) => comment._id !== commentId)
+    );
+
+    toast.success("Comment deleted");
+  } catch (error) {
+    toast.error(error.response?.data?.message || "Unable to delete comment");
+  }
+};
+
+// Submit Private Feedback
+const handleFeedback = async (event) => {
+  event.preventDefault();
+
+  if (!isAuthenticated) {
+    toast.error("Please login to submit feedback");
+    navigate("/login");
+    return;
+  }
+
+  if (!feedback.trim()) {
+    toast.error("Please write your feedback");
+    return;
+  }
+
+  try {
+    setFeedbackLoading(true);
+
+    await axios.post(
+      `${API}/interactions/feedback/${id}`,
+      { message: feedback },
+      { withCredentials: true }
+    );
+
+    setFeedback("");
+    toast.success("Thank you for your feedback!");
+  } catch (error) {
+    toast.error(error.response?.data?.message || "Unable to submit feedback");
+  } finally {
+    setFeedbackLoading(false);
+  }
+};
+
 
   return (
     <main className="container mx-auto p-4">
@@ -192,7 +392,167 @@ function Detail() {
             </div>
           </div>
 
-          {/* AI SUMMARIZER */}
+
+          {/* LIKES, COMMENTS AND PRIVATE FEEDBACK */}
+          <section className="mt-10 space-y-8">
+            {/* LIKE */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handleLike}
+                disabled={!isAuthenticated || authLoading}
+                className={`rounded-lg px-5 py-3 font-semibold transition ${
+                  liked
+                    ? "bg-sky-600 text-white hover:bg-sky-700"
+                    : "bg-slate-100 text-slate-800 hover:bg-slate-200"
+                } disabled:cursor-not-allowed disabled:opacity-60`}
+              >
+                {liked ? "♥ Liked" : "♡ Like"}
+              </button>
+              <span className="text-gray-600">
+                {likesCount} {likesCount === 1 ? "Like" : "Likes"}
+              </span>
+              {!isAuthenticated && !authLoading && (
+                <button
+                  type="button"
+                  onClick={() => navigate("/login")}
+                  className="text-sm text-sky-600 underline"
+                >
+                  Login to like
+                </button>
+              )}
+            </div>
+
+            {/* COMMENTS */}
+            <div className="rounded-xl border bg-white p-6 shadow-sm">
+              <h2 className="mb-5 text-2xl font-bold">Comments ({comments.length})</h2>
+
+              {isAuthenticated ? (
+                <form onSubmit={handleAddComment} className="mb-7">
+                  <textarea
+                    value={commentText}
+                    onChange={(event) => setCommentText(event.target.value)}
+                    maxLength={1000}
+                    rows={3}
+                    placeholder="Share your thoughts about this blog..."
+                    className="w-full rounded-lg border px-4 py-3 outline-none focus:ring-2 focus:ring-sky-300"
+                  />
+                  <div className="mt-3 flex justify-end">
+                    <button
+                      type="submit"
+                      disabled={commentLoading || !commentText.trim()}
+                      className="rounded-lg bg-sky-600 px-5 py-2.5 font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+                    >
+                      {commentLoading ? "Posting..." : "Post Comment"}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <p className="mb-6 text-gray-600">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/login")}
+                    className="font-semibold text-sky-600 underline"
+                  >
+                    Login
+                  </button>{" "}
+                  to write a comment.
+                </p>
+              )}
+
+              {comments.length > 0 ? (
+                <div className="space-y-5">
+                  {comments.map((comment) => {
+                    const isOwner =
+                      profile &&
+                      (String(comment.user) === String(profile._id) ||
+                        String(comment.user?._id) === String(profile._id));
+                    const canDelete = isAuthenticated && (isOwner || profile?.role === "admin");
+
+                    return (
+                      <article key={comment._id} className="border-b pb-4 last:border-b-0">
+                        <div className="mb-2 flex items-center justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-3">
+                            {comment.userPhoto ? (
+                              <img
+                                src={comment.userPhoto}
+                                alt={comment.userName || "User"}
+                                className="h-9 w-9 rounded-full object-cover"
+                              />
+                            ) : (
+                              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 font-bold text-sky-700">
+                                {(comment.userName || "U").charAt(0).toUpperCase()}
+                              </div>
+                            )}
+                            <div>
+                              <p className="font-semibold text-gray-800">{comment.userName || "User"}</p>
+                              <p className="text-xs text-gray-500">
+                                {comment.createdAt ? new Date(comment.createdAt).toLocaleString() : ""}
+                              </p>
+                            </div>
+                          </div>
+                          {canDelete && (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteComment(comment._id)}
+                              className="shrink-0 text-sm font-medium text-red-600 hover:text-red-700"
+                            >
+                              Delete
+                            </button>
+                          )}
+                        </div>
+                        <p className="whitespace-pre-wrap break-words text-gray-700">{comment.content}</p>
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="text-gray-500">No comments yet. Be the first to comment!</p>
+              )}
+            </div>
+
+            {/* PRIVATE FEEDBACK */}
+            <div className="rounded-xl border bg-slate-50 p-6">
+              <h2 className="text-xl font-bold">Private Feedback</h2>
+              <p className="mt-2 text-sm text-gray-600">
+                Share feedback with the BlogSphere team. Your feedback will not appear in public comments.
+              </p>
+              {isAuthenticated ? (
+                <form onSubmit={handleFeedback} className="mt-4">
+                  <textarea
+                    value={feedback}
+                    onChange={(event) => setFeedback(event.target.value)}
+                    maxLength={2000}
+                    rows={4}
+                    placeholder="Write your private feedback..."
+                    className="w-full rounded-lg border bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-sky-300"
+                  />
+                  <div className="mt-3 flex justify-end">
+                    <button
+                      type="submit"
+                      disabled={feedbackLoading || !feedback.trim()}
+                      className="rounded-lg bg-slate-800 px-5 py-2.5 font-semibold text-white hover:bg-slate-700 disabled:opacity-50"
+                    >
+                      {feedbackLoading ? "Submitting..." : "Submit Feedback"}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <p className="mt-4 text-gray-600">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/login")}
+                    className="font-semibold text-sky-600 underline"
+                  >
+                    Login
+                  </button>{" "}
+                  to submit private feedback.
+                </p>
+              )}
+            </div>
+          </section>
+
+                    {/* AI SUMMARIZER */}
           <section className="mt-10 border rounded-xl p-6 bg-gray-50">
             <h2 className="text-2xl font-bold">
               ✨ AI Blog Summarizer

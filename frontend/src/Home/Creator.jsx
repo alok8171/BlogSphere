@@ -36,7 +36,7 @@ function Creator() {
       <div className="editorial-container">
         <div className="creator-heading">
           <div>
-            <p className="eyebrow">THE VOICES BEHIND CILLIBLOG</p>
+            <p className="eyebrow">THE VOICES BEHIND BLOGSPHERE</p>
             <h2>Meet our <span>creators.</span></h2>
             <p className="creator-description">
               Every story begins with a perspective.
@@ -71,7 +71,7 @@ function Creator() {
                   )}
                 </div>
 
-                <h3>{creator.name || "CilliBlog Creator"}</h3>
+                <h3>{creator.name || "BlogSphere Creator"}</h3>
 
                 <p className="creator-role">
                   {creator.role || "Community Creator"}

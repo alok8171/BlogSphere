@@ -8,7 +8,7 @@ function About() {
       {/* Page introduction */}
       <section className="max-w-7xl mx-auto px-6 md:px-10 pt-20 pb-16">
         <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9a6949] mb-6">
-          About CilliBlog
+          About BlogSphere
         </p>
 
         <div className="grid md:grid-cols-2 gap-10 items-end">
@@ -19,7 +19,7 @@ function About() {
           </h1>
 
           <p className="text-gray-600 text-base md:text-lg leading-8 max-w-xl">
-            CilliBlog is a place to discover interesting ideas, explore
+            BlogSphere is a place to discover interesting ideas, explore
             different perspectives and share stories about technology,
             culture, business, entertainment and everyday life.
           </p>
@@ -43,7 +43,7 @@ function About() {
 
           <p className="text-gray-600 leading-8 mb-5">
             We believe good content should inform, inspire and make people
-            curious. CilliBlog brings together articles across different
+            curious.BlogSphere brings together articles across different
             subjects so readers can find something useful, interesting
             or simply worth their time.
           </p>
@@ -61,7 +61,7 @@ function About() {
           </p>
           <div className="w-12 h-[2px] bg-[#a16d4d] mt-8 mb-4" />
           <p className="text-xs tracking-[0.18em] uppercase text-gray-500">
-            The CilliBlog Journal
+            The BlogSphere Journal
           </p>
         </div>
       </section>

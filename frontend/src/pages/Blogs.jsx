@@ -43,7 +43,7 @@ function Blogs() {
       <div className="editorial-container">
 
         <section className="blogs-heading">
-          <p className="eyebrow">THE CILLIBLOG COLLECTION</p>
+          <p className="eyebrow">THE BLOGSPHERE COLLECTION</p>
           <h1>Explore our <span>stories.</span></h1>
           <p>
             Discover fresh perspectives, thoughtful ideas and stories
