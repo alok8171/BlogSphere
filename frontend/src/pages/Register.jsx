@@ -70,130 +70,157 @@ function Register() {
     } catch (error) {
       console.error("Registration Error:", error);
 
-      const message =
+      toast.error(
         error.response?.data?.message ||
         error.message ||
-        "Registration failed. Please try again.";
-
-      toast.error(message);
+        "Registration failed. Please try again."
+      );
     }
   };
 
+  const inputClass =
+    "w-full px-4 py-3 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg outline-none focus:border-[#b58a6b] focus:ring-2 focus:ring-[#b58a6b]/20 transition";
+
+  const labelClass =
+    "block text-sm font-semibold text-slate-700 mb-2";
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
-      <div className="w-full max-w-lg bg-white rounded-xl shadow-lg border border-slate-100 p-7 sm:p-9">
+    <main className="min-h-screen flex items-center justify-center bg-[#f5f3ef] dark:bg-[#171717] px-4 py-10">
+      <div className="w-full max-w-lg bg-white dark:bg-[#242424] rounded-xl shadow-lg border border-slate-200 dark:border-[#3b3b3b] p-6 sm:p-9">
 
         {/* Brand */}
-        <Link to="/" className="block text-center mb-8">
-          <span className="text-3xl font-bold tracking-tight text-slate-900">
-            Blog<span className="text-sky-500">Sphere</span>
+        <Link to="/" className="block text-center mb-9">
+          <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-[#f5f1e8]">
+            Blog<span className="text-[#b58a6b]">Sphere</span>
           </span>
-          <p className="text-xs text-slate-400 tracking-widest mt-1">
+          <p className="text-xs text-slate-500 dark:text-gray-400 tracking-[0.2em] mt-2">
             STORIES BEYOND LIMITS
           </p>
         </Link>
 
         <form onSubmit={handleRegister}>
-          <h1 className="text-2xl font-bold text-slate-800 mb-2">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#f5f1e8] mb-2">
             Create Your Account
           </h1>
-          <p className="text-sm text-slate-500 mb-7">
+
+          <p className="text-sm text-slate-500 dark:text-gray-400 mb-7">
             Join BlogSphere and start sharing your stories.
           </p>
 
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            Select Role
-          </label>
-          <select
-            required
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-            className="w-full p-3 mb-5 border border-slate-200 rounded-lg bg-white outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
-          >
-            <option value="">Select Role</option>
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
+          {/* Role */}
+          <div className="mb-5">
+            <label className={labelClass}>Select Role</label>
 
+            <select
+              required
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              style={{ colorScheme: "light" }}
+              className={`${inputClass} cursor-pointer`}
+            >
+              <option value="" className="bg-white text-slate-900">
+                Select Role
+              </option>
+              <option value="user" className="bg-white text-slate-900">
+                User
+              </option>
+              <option value="admin" className="bg-white text-slate-900">
+                Admin
+              </option>
+            </select>
+          </div>
+
+          {/* Name */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Full Name
-            </label>
+            <label className={labelClass}>Full Name</label>
             <input
               type="text"
               required
+              autoComplete="name"
               placeholder="Enter your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+              className={inputClass}
             />
           </div>
 
+          {/* Email */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Email Address
-            </label>
+            <label className={labelClass}>Email Address</label>
             <input
               type="email"
               required
+              autoComplete="email"
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+              className={inputClass}
             />
           </div>
 
+          {/* Phone */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Phone Number
-            </label>
+            <label className={labelClass}>Phone Number</label>
             <input
-              type="number"
+              type="tel"
               required
+              autoComplete="tel"
               placeholder="Enter your phone number"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+              className={inputClass}
             />
           </div>
 
+          {/* Password */}
           <div className="mb-4">
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Password
-            </label>
+            <label className={labelClass}>Password</label>
             <input
               type="password"
               required
+              autoComplete="new-password"
               placeholder="Create a password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+              className={inputClass}
             />
           </div>
 
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            Education
-          </label>
-          <select
-            required
-            value={education}
-            onChange={(e) => setEducation(e.target.value)}
-            className="w-full p-3 mb-5 border border-slate-200 rounded-lg bg-white outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
-          >
-            <option value="">Select Your Education</option>
-            <option value="BCA ">BCA</option>
-            <option value="MCA ">MCA</option>
-            <option value="MBA ">MBA</option>
-            <option value="BBA ">BBA</option>
-          </select>
+          {/* Education */}
+          <div className="mb-5">
+            <label className={labelClass}>Education</label>
 
+            <select
+              required
+              value={education}
+              onChange={(e) => setEducation(e.target.value)}
+              style={{ colorScheme: "light" }}
+              className={`${inputClass} cursor-pointer`}
+            >
+              <option value="" className="bg-white text-slate-900">
+                Select Your Education
+              </option>
+              <option value="BCA " className="bg-white text-slate-900">
+                BCA
+              </option>
+              <option value="MCA " className="bg-white text-slate-900">
+                MCA
+              </option>
+              <option value="MBA " className="bg-white text-slate-900">
+                MBA
+              </option>
+              <option value="BBA " className="bg-white text-slate-900">
+                BBA
+              </option>
+            </select>
+          </div>
+
+          {/* Profile Photo */}
           <div className="mb-6">
-            <label className="block text-sm font-medium text-slate-700 mb-3">
-              Profile Photo
-            </label>
+            <label className={labelClass}>Profile Photo</label>
 
-            <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-full overflow-hidden bg-sky-50 border border-sky-100 flex items-center justify-center shrink-0">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div className="w-20 h-20 rounded-full overflow-hidden bg-[#f5f0e9] border border-[#e2d5c8] flex items-center justify-center shrink-0">
                 {photoPreview ? (
                   <img
                     src={photoPreview}
@@ -201,7 +228,7 @@ function Register() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="text-sky-500 text-2xl font-bold">
+                  <span className="text-[#a47758] text-3xl font-semibold">
                     +
                   </span>
                 )}
@@ -211,16 +238,17 @@ function Register() {
                 type="file"
                 accept="image/*"
                 onChange={changePhotoHandler}
-                className="w-full text-sm p-2 border border-slate-200 rounded-lg file:mr-3 file:border-0 file:bg-sky-50 file:text-sky-700 file:px-3 file:py-2 file:rounded-md"
+                className="w-full min-w-0 text-sm text-slate-600 border border-slate-300 rounded-lg p-2 file:mr-3 file:border-0 file:bg-[#f5f0e9] file:text-[#805638] file:px-3 file:py-2 file:rounded-md file:cursor-pointer"
               />
             </div>
           </div>
 
-          <p className="text-center text-sm text-slate-600 mb-6">
+          {/* Login Link */}
+          <p className="text-center text-sm text-slate-600 dark:text-gray-400 mb-6">
             Already registered?{" "}
             <Link
               to="/login"
-              className="text-sky-600 font-semibold hover:text-sky-700"
+              className="text-[#a47758] font-semibold hover:text-[#805638] dark:hover:text-[#d6a47f]"
             >
               Login Now
             </Link>
@@ -228,13 +256,13 @@ function Register() {
 
           <button
             type="submit"
-            className="w-full p-3 bg-sky-500 hover:bg-sky-600 duration-300 rounded-lg text-white font-semibold shadow-sm"
+            className="w-full p-3 bg-[#292722] hover:bg-[#a47758] dark:bg-[#b58a6b] dark:hover:bg-[#c49a7c] rounded-lg text-white font-semibold transition duration-300"
           >
             Create Account
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }
 

@@ -33,12 +33,14 @@ function Login() {
 
       setProfile(data.user);
       setIsAuthenticated(true);
+
       setEmail("");
       setPassword("");
       setRole("");
+
       navigateTo("/");
     } catch (error) {
-      console.log(error);
+      console.error("Login Error:", error);
       toast.error(
         error.response?.data?.message || "Please fill the required fields",
         { duration: 3000 }
@@ -46,75 +48,94 @@ function Login() {
     }
   };
 
+  const inputClass =
+    "w-full px-4 py-3 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg outline-none focus:border-[#b58a6b] focus:ring-2 focus:ring-[#b58a6b]/20 transition";
+
+  const labelClass =
+    "block text-sm font-semibold text-slate-700 mb-2";
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
-      <div className="w-full max-w-md bg-white rounded-xl shadow-lg border border-slate-100 p-7 sm:p-9">
+    <main className="min-h-screen flex items-center justify-center bg-[#f5f3ef] dark:bg-[#171717] px-4 py-10">
+      <div className="w-full max-w-md bg-white dark:bg-[#242424] rounded-xl shadow-lg border border-slate-200 dark:border-[#3b3b3b] p-6 sm:p-9">
 
         {/* Brand */}
-        <Link to="/" className="block text-center mb-8">
-          <span className="text-3xl font-bold tracking-tight text-slate-900">
-            Blog<span className="text-sky-500">Sphere</span>
+        <Link to="/" className="block text-center mb-9">
+          <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-[#f5f1e8]">
+            Blog<span className="text-[#b58a6b]">Sphere</span>
           </span>
-          <p className="text-xs text-slate-400 tracking-widest mt-1">
+          <p className="text-xs text-slate-500 dark:text-gray-400 tracking-[0.2em] mt-2">
             STORIES BEYOND LIMITS
           </p>
         </Link>
 
         <form onSubmit={handleLogin}>
-          <h1 className="text-2xl font-bold text-slate-800 mb-2">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-[#f5f1e8] mb-2">
             Welcome Back!
           </h1>
-          <p className="text-sm text-slate-500 mb-7">
+
+          <p className="text-sm text-slate-500 dark:text-gray-400 mb-7">
             Sign in to continue your blogging journey.
           </p>
 
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            Select Role
-          </label>
-          <select
-            required
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-            className="w-full p-3 mb-5 border border-slate-200 rounded-lg bg-white outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
-          >
-            <option value="">Select Role</option>
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
-
+          {/* Role */}
           <div className="mb-5">
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Email Address
-            </label>
+            <label className={labelClass}>Select Role</label>
+
+            <select
+              required
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              style={{ colorScheme: "light" }}
+              className={`${inputClass} cursor-pointer`}
+            >
+              <option value="" className="bg-white text-slate-900">
+                Select Role
+              </option>
+              <option value="user" className="bg-white text-slate-900">
+                User
+              </option>
+              <option value="admin" className="bg-white text-slate-900">
+                Admin
+              </option>
+            </select>
+          </div>
+
+          {/* Email */}
+          <div className="mb-5">
+            <label className={labelClass}>Email Address</label>
+
             <input
               type="email"
               required
+              autoComplete="email"
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+              className={inputClass}
             />
           </div>
 
+          {/* Password */}
           <div className="mb-6">
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Password
-            </label>
+            <label className={labelClass}>Password</label>
+
             <input
               type="password"
               required
+              autoComplete="current-password"
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+              className={inputClass}
             />
           </div>
 
-          <p className="text-center text-sm text-slate-600 mb-6">
+          {/* Register Link */}
+          <p className="text-center text-sm text-slate-600 dark:text-gray-400 mb-6">
             New User?{" "}
             <Link
               to="/register"
-              className="text-sky-600 font-semibold hover:text-sky-700"
+              className="text-[#a47758] font-semibold hover:text-[#805638] dark:hover:text-[#d6a47f]"
             >
               Register Now
             </Link>
@@ -122,13 +143,13 @@ function Login() {
 
           <button
             type="submit"
-            className="w-full p-3 bg-red-600 hover:bg-red-700 duration-300 rounded-lg text-white font-semibold shadow-sm"
+            className="w-full p-3 bg-[#292722] hover:bg-[#a47758] dark:bg-[#b58a6b] dark:hover:bg-[#c49a7c] rounded-lg text-white font-semibold transition duration-300"
           >
             Login
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }
 

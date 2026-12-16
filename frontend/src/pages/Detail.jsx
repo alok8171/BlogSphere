@@ -353,44 +353,92 @@ const handleFeedback = async (event) => {
       {blogs?._id && (
         <section className="max-w-6xl mx-auto py-6">
 
-          {/* BLOG DETAILS */}
-          <p className="text-blue-600 uppercase text-xs font-bold mb-4">
-            {blogs.category}
+        
+{/* BLOG DETAILS */}
+<div className="mb-10">
+
+  {/* Category */}
+  <p className="text-sm font-bold uppercase tracking-wider text-amber-800 mb-4">
+    {blogs.category}
+  </p>
+
+  {/* Title */}
+  <h1 className="text-3xl md:text-5xl font-semibold leading-tight mb-6">
+    {blogs.title}
+  </h1>
+
+  {/* Author */}
+  <div className="flex items-center gap-3 mb-8">
+    {blogs.adminPhoto && (
+      <img
+        src={blogs.adminPhoto}
+        alt="Author"
+        className="w-11 h-11 rounded-full object-cover"
+      />
+    )}
+
+    <div>
+      <p className="font-semibold text-gray-800">
+        {blogs.adminName}
+      </p>
+      <p className="text-xs text-gray-500">
+        BlogSphere Editorial
+      </p>
+    </div>
+  </div>
+     
+     {/* Featured Image */}
+{blogs.blogImage?.url && (
+  <div className="mb-8 max-w-5xl mx-auto">
+    <img
+      src={blogs.blogImage.url}
+      alt={blogs.title}
+      className="w-full h-[300px] md:h-[380px] lg:h-[420px] object-cover rounded-md"
+    />
+  </div>
+)}
+
+  {/* Article Content */}
+  <article className="max-w-3xl mx-auto">
+
+    {blogs.about
+      ?.split(/\n\s*\n/)
+      .map((paragraph, index) => {
+        const text = paragraph.trim();
+        if (!text) return null;
+
+        const cleanText = text
+          .replace(/^#{1,3}\s*/, "")
+          .replace(/\*\*/g, "");
+
+        const isHeading =
+          text.length < 65 &&
+          !/[.!]$/.test(text) &&
+          (
+            /^#{1,3}\s/.test(text) ||
+            /^\d+\.\s/.test(text) ||
+            !/[,;:]/.test(text)
+          );
+
+        return isHeading ? (
+          <h2
+            key={index}
+            className="text-2xl font-semibold mt-10 mb-4 text-gray-900"
+          >
+            {cleanText}
+          </h2>
+        ) : (
+          <p
+            key={index}
+            className="text-base md:text-lg leading-8 text-gray-700 mb-6 whitespace-pre-line"
+          >
+            {cleanText}
           </p>
+        );
+      })}
+  </article>
 
-          <h1 className="text-4xl font-bold mb-6">
-            {blogs.title}
-          </h1>
-
-          <div className="flex items-center mb-6">
-            {blogs.adminPhoto && (
-              <img
-                src={blogs.adminPhoto}
-                alt="Author"
-                className="w-12 h-12 rounded-full mr-4 object-cover"
-              />
-            )}
-
-            <p className="text-lg font-semibold">
-              {blogs.adminName}
-            </p>
-          </div>
-
-          <div className="flex flex-col md:flex-row gap-6">
-            {blogs.blogImage?.url && (
-              <img
-                src={blogs.blogImage.url}
-                alt={blogs.title}
-                className="md:w-1/2 w-full h-[400px] object-cover rounded-lg shadow"
-              />
-            )}
-
-            <div className="md:w-1/2 w-full">
-              <p className="text-lg leading-8 whitespace-pre-wrap">
-                {blogs.about}
-              </p>
-            </div>
-          </div>
+</div>
 
 
           {/* LIKES, COMMENTS AND PRIVATE FEEDBACK */}
@@ -552,201 +600,234 @@ const handleFeedback = async (event) => {
             </div>
           </section>
 
-                    {/* AI SUMMARIZER */}
-          <section className="mt-10 border rounded-xl p-6 bg-gray-50">
-            <h2 className="text-2xl font-bold">
-              ✨ AI Blog Summarizer
-            </h2>
+             
+{/* AI SUMMARIZER */}
+<section className="mt-14 mb-10 border-y border-[#dedbd4] py-8">
 
-            <p className="text-gray-600 mt-2 mb-5">
-              Understand this article quickly with Gemini AI.
+  <div className="max-w-3xl">
+    <p className="text-xs uppercase tracking-widest font-semibold text-amber-800 mb-3">
+      Reading Assistant
+    </p>
+
+    <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">
+      Article Summary
+    </h2>
+
+    <p className="text-gray-600 mt-3 mb-6 leading-7">
+      Short on time? Get the key ideas from this article with the help of AI.
+    </p>
+
+    <button
+      onClick={handleSummarize}
+      disabled={loading}
+      className="border border-gray-800 bg-gray-900 text-white px-6 py-3 text-sm hover:bg-gray-700 transition-colors disabled:opacity-50"
+    >
+      {loading ? "Preparing summary..." : "Generate Summary"}
+    </button>
+
+    {summary && (
+      <div className="mt-8 border-l-2 border-amber-800 pl-5 py-2">
+        <h3 className="text-lg font-semibold text-gray-900 mb-3">
+          Key Takeaways
+        </h3>
+
+       <div className="text-gray-700 leading-8 space-y-4">
+  {summary
+    .replace(/\*\*/g, "")
+    .split(/\n+/)
+    .filter((line) => line.trim())
+    .map((line, index) => (
+      <p key={index}>
+        {line.trim()}
+      </p>
+    ))}
+</div>
+      </div>
+    )}
+  </div>
+</section>
+
+       
+{/* ASK AI ASSISTANT */}
+<section className="mt-14 mb-12 border-y border-[#dedbd4] py-8">
+
+  <div className="mb-7">
+    <p className="text-xs uppercase tracking-widest font-semibold text-amber-800 mb-3">
+      Interactive Reading
+    </p>
+
+    <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">
+      Ask BlogSphere AI
+    </h2>
+
+    <p className="text-gray-600 mt-3 leading-7">
+      Have a question about this article? Get a little more clarity with AI.
+    </p>
+  </div>
+
+  {/* Suggested Questions */}
+  <div className="mb-7">
+    <p className="text-sm font-semibold text-gray-800 mb-3">
+      Some questions to get started
+    </p>
+
+    <div className="flex flex-wrap gap-3">
+      {suggestions.map((item) => (
+        <button
+          key={item}
+          onClick={() => handleAskAI(item)}
+          disabled={chatLoading}
+          className="text-sm border border-[#dedbd4] px-4 py-2 text-gray-700 hover:border-[#9b603c] hover:text-[#9b603c] transition-colors disabled:opacity-50"
+        >
+          {item}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  {/* Chat Messages */}
+  {chat.length > 0 && (
+    <div className="space-y-5 mb-7 max-h-[450px] overflow-y-auto">
+      {chat.map((message, index) => (
+        <div
+          key={index}
+          className={`flex ${
+            message.role === "user"
+              ? "justify-end"
+              : "justify-start"
+          }`}
+        >
+          <div
+            className={`max-w-[85%] px-5 py-4 ${
+              message.role === "user"
+                ? "bg-[#292722] text-white"
+                : "bg-[#f1eee8] text-gray-800"
+            }`}
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide mb-2 opacity-70">
+              {message.role === "user" ? "You" : "BlogSphere AI"}
             </p>
 
-            <button
-              onClick={handleSummarize}
-              disabled={loading}
-              className="bg-gray-900 text-white px-6 py-3 rounded-lg hover:bg-gray-700 disabled:opacity-50"
-            >
-              {loading ? "Generating..." : "Summarize with AI"}
-            </button>
+            <p className="whitespace-pre-wrap leading-7 text-sm md:text-base">
+              {message.text}
+            </p>
+          </div>
+        </div>
+      ))}
 
-            {summary && (
-              <div className="mt-6 bg-white border rounded-lg p-5">
-                <h3 className="font-bold text-xl mb-3">
-                  AI Generated Summary
-                </h3>
+      {chatLoading && (
+        <p className="text-sm text-gray-500">
+          BlogSphere AI is thinking...
+        </p>
+      )}
+    </div>
+  )}
 
-                <p className="whitespace-pre-wrap leading-7 text-gray-700">
-                  {summary}
-                </p>
-              </div>
-            )}
-          </section>
+  {/* Question Input */}
+  <form
+    onSubmit={(event) => {
+      event.preventDefault();
+      handleAskAI();
+    }}
+    className="flex flex-col sm:flex-row gap-3"
+  >
+    <input
+      type="text"
+      value={question}
+      onChange={(event) => setQuestion(event.target.value)}
+      placeholder="Ask anything about this article..."
+      maxLength={500}
+      className="flex-1 min-w-0 border border-[#dedbd4] bg-transparent px-4 py-3 outline-none focus:border-[#9b603c]"
+    />
 
-          {/* ASK AI ASSISTANT */}
-          <section className="mt-8 border rounded-xl overflow-hidden bg-white shadow-sm">
-            <div className="bg-gray-900 text-white p-5">
-              <h2 className="text-2xl font-bold">
-                🤖 Ask CilliBlog AI
-              </h2>
+    <button
+      type="submit"
+      disabled={chatLoading || !question.trim()}
+      className="bg-[#292722] text-white px-7 py-3 text-sm hover:bg-[#45413a] transition-colors disabled:opacity-50"
+    >
+      {chatLoading ? "Thinking..." : "Ask AI"}
+    </button>
+  </form>
 
-              <p className="text-gray-300 text-sm mt-1">
-                Have a question about this article? Ask Gemini AI.
-              </p>
-            </div>
+</section>
 
-            <div className="p-5">
-              <p className="font-semibold text-gray-700 mb-3">
-                Try asking:
-              </p>
 
-              <div className="flex flex-wrap gap-2 mb-6">
-                {suggestions.map((item) => (
-                  <button
-                    key={item}
-                    onClick={() => handleAskAI(item)}
-                    disabled={chatLoading}
-                    className="text-sm border border-gray-300 rounded-full px-4 py-2 hover:bg-gray-100 disabled:opacity-50"
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
+{/* YOU MAY ALSO LIKE */}
+<section className="mt-16 mb-12 border-t border-[#dedbd4] pt-10">
 
-              <div className="space-y-4 mb-5 max-h-[450px] overflow-y-auto">
-                {chat.map((message, index) => (
-                  <div
-                    key={index}
-                    className={`flex ${
-                      message.role === "user"
-                        ? "justify-end"
-                        : "justify-start"
-                    }`}
-                  >
-                    <div
-                      className={`max-w-[85%] rounded-xl p-4 ${
-                        message.role === "user"
-                          ? "bg-gray-900 text-white"
-                          : "bg-gray-100 text-gray-800"
-                      }`}
-                    >
-                      <p className="text-xs font-bold mb-2 opacity-70">
-                        {message.role === "user"
-                          ? "YOU"
-                          : "CILLIBLOG AI"}
-                      </p>
+  <div className="mb-8">
+    <p className="text-xs uppercase tracking-widest font-semibold text-amber-800">
+      Discover More
+    </p>
 
-                      <p className="whitespace-pre-wrap leading-7">
-                        {message.text}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+    <h2 className="text-3xl font-semibold text-gray-900 mt-3">
+      You May Also Like
+    </h2>
 
-                {chatLoading && (
-                  <p className="text-sm text-gray-500 animate-pulse">
-                    Gemini is thinking...
-                  </p>
-                )}
-              </div>
+    <p className="text-gray-600 mt-2">
+      More stories worth your time.
+    </p>
+  </div>
 
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  handleAskAI();
-                }}
-                className="flex gap-2"
-              >
-                <input
-                  type="text"
-                  value={question}
-                  onChange={(event) => setQuestion(event.target.value)}
-                  placeholder="Ask anything about this blog..."
-                  maxLength={500}
-                  className="flex-1 min-w-0 border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-gray-400"
-                />
+  {recommendationLoading ? (
+    <p className="text-gray-500 py-6">
+      Finding related articles...
+    </p>
+  ) : recommendations.length > 0 ? (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
 
-                <button
-                  type="submit"
-                  disabled={chatLoading || !question.trim()}
-                  className="bg-gray-900 text-white px-5 py-3 rounded-lg disabled:opacity-50"
-                >
-                  Ask
-                </button>
-              </form>
-            </div>
-          </section>
+      {recommendations.map((blog) => (
+        <article
+          key={blog._id}
+          role="button"
+          tabIndex={0}
+          onClick={() => navigate(`/blog/${blog._id}`)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              navigate(`/blog/${blog._id}`);
+            }
+          }}
+          className="group cursor-pointer"
+        >
+          <div className="overflow-hidden mb-4">
+            <img
+              src={blog.blogImage?.url || "/imgPL.webp"}
+              alt={blog.title}
+              loading="lazy"
+              className="w-full h-52 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </div>
 
-          {/* YOU MAY ALSO LIKE */}
-          <section className="mt-14 mb-10">
-            <div className="mb-7">
-              <p className="text-blue-600 uppercase text-xs font-bold tracking-wider">
-                Discover More
-              </p>
+          <p className="text-xs uppercase tracking-wider font-semibold text-amber-800 mb-2">
+            {blog.category}
+          </p>
 
-              <h2 className="text-3xl font-bold mt-2">
-                You May Also Like
-              </h2>
+          <h3 className="text-xl font-semibold leading-snug text-gray-900 mb-3 group-hover:text-amber-800 transition-colors">
+            {blog.title}
+          </h3>
 
-              <p className="text-gray-500 mt-2">
-                Explore more blogs based on your current reading.
-              </p>
-            </div>
+          <p className="text-sm text-gray-600 leading-6 line-clamp-3">
+            {blog.about?.replace(/[#*]/g, "")}
+          </p>
 
-            {recommendationLoading ? (
-              <p className="text-gray-500 animate-pulse">
-                Finding related blogs...
-              </p>
-            ) : recommendations.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {recommendations.map((blog) => (
-                  <article
-                    key={blog._id}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => navigate(`/blog/${blog._id}`)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        navigate(`/blog/${blog._id}`);
-                      }
-                    }}
-                    className="cursor-pointer bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <img
-                      src={blog.blogImage?.url || "/imgPL.webp"}
-                      alt={blog.title}
-                      className="w-full h-44 object-cover"
-                    />
+          <p className="text-sm font-semibold text-gray-900 mt-4">
+            Read article →
+          </p>
+        </article>
+      ))}
 
-                    <div className="p-4">
-                      <span className="text-xs font-bold uppercase text-blue-600">
-                        {blog.category}
-                      </span>
+    </div>
+  ) : (
+    <p className="text-gray-500 border-t border-[#dedbd4] py-6">
+      No related articles available right now.
+    </p>
+   )}
 
-                      <h3 className="font-bold text-lg mt-2 mb-2 line-clamp-2">
-                        {blog.title}
-                      </h3>
+</section>
 
-                      <p className="text-sm text-gray-500 line-clamp-3">
-                        {blog.about?.replace(/[#*]/g, "")}
-                      </p>
+</section>
 
-                      <p className="text-blue-600 font-semibold text-sm mt-4">
-                        Read More →
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <p className="text-gray-500 border rounded-lg p-5">
-                No related blogs available right now.
-              </p>
-            )}
-          </section>
-
-        </section>
       )}
     </main>
   );

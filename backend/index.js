@@ -10,6 +10,7 @@ import cors from "cors";
 import userRoute from "./routes/user.route.js";
 import blogRoute from "./routes/blog.route.js";
 import aiRoute from "./routes/ai.route.js";
+import interactionRoute from "./routes/interaction.route.js";
 
 dotenv.config();
 
@@ -51,6 +52,7 @@ mongoose
 app.use("/api/users", userRoute);
 app.use("/api/blogs", blogRoute);
 app.use("/api/ai", aiRoute);
+app.use("/api/interactions", interactionRoute);
 
 // Cloudinary Configuration
 cloudinary.config({

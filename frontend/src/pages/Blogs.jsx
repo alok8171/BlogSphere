@@ -8,16 +8,35 @@ function Blogs() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const categories = useMemo(() => {
-    return [
-      "All",
-      ...new Set(
-        (blogs || [])
-          .map((blog) => blog.category)
-          .filter(Boolean)
-      ),
-    ];
-  }, [blogs]);
+    const categories = useMemo(() => {
+  const mainCategories = [
+    "Technology",
+    "Artificial Intelligence",
+    "Business & Startups",
+    "Finance",
+    "Education",
+    "Science",
+    "Sports",
+    "Entertainment",
+    "Politics",
+    "National News",
+    "International News",
+    "Health & Fitness",
+    "Travel",
+    "Environment",
+    "Lifestyle",
+  ];
+
+  const existingCategories = (blogs || [])
+    .map((blog) => blog.category)
+    .filter(Boolean);
+
+  return [
+    "All",
+    ...new Set([...mainCategories, ...existingCategories]),
+  ];
+}, [blogs]);
+
 
   const filteredBlogs = useMemo(() => {
     return (blogs || []).filter((blog) => {

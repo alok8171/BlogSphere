@@ -153,8 +153,8 @@ function CreateBlog() {
   };
 
   return (
-    <div className="min-h-screen py-10">
-      <div className="max-w-4xl mx-auto p-6 border rounded-lg shadow-lg">
+      <div className="create-blog-page min-h-screen py-10">
+      <div className="create-blog-card max-w-4xl mx-auto p-6 border rounded-lg shadow-lg">
         <h3 className="text-2xl font-semibold mb-3">Create Blog</h3>
 
         <p className="text-gray-500 mb-8">
@@ -162,28 +162,42 @@ function CreateBlog() {
         </p>
 
         <form onSubmit={handleCreateBlog} className="space-y-6">
+        
+        
+{/* Category */}
+<div className="space-y-2">
+  <label className="block text-lg font-semibold">
+    Category
+  </label>
 
-          {/* Category */}
-          <div className="space-y-2">
-            <label className="block text-lg">Category</label>
+  <select
+    value={category}
+    onChange={(e) => setCategory(e.target.value)}
+    required
+    className="w-full px-3 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-purple-400"
+  >
+    <option value="">Select Category</option>
+    <option value="Technology">Technology</option>
+    <option value="Artificial Intelligence">Artificial Intelligence</option>
+    <option value="Business & Startups">Business & Startups</option>
+    <option value="Finance">Finance</option>
+    <option value="Education">Education</option>
+    <option value="Science">Science</option>
+    <option value="Sports">Sports</option>
+    <option value="Entertainment">Entertainment</option>
+    <option value="Politics">Politics</option>
+    <option value="National News">National News</option>
+    <option value="International News">International News</option>
+    <option value="Health & Fitness">Health & Fitness</option>
+    <option value="Travel">Travel</option>
+    <option value="Environment">Environment</option>
+    <option value="Lifestyle">Lifestyle</option>
+  </select>
+</div>
 
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              required
-              className="w-full px-3 py-2 border border-gray-400 rounded-md outline-none"
-            >
-              <option value="">Select Category</option>
-              <option value="Devotion">Devotion</option>
-              <option value="Sports">Sports</option>
-              <option value="Coding">Coding</option>
-              <option value="Entertainment">Entertainment</option>
-              <option value="Business">Business</option>
-            </select>
-          </div>
 
           {/* AI Writing Assistant */}
-          <div className="border border-purple-200 bg-purple-50 rounded-lg p-5 space-y-4">
+          <div className="create-blog-ai border border-purple-200 bg-purple-50 rounded-lg p-5 space-y-4">
             <div>
               <h4 className="text-xl font-semibold text-purple-800">
                 ✨ AI Writing Assistant

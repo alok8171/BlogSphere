@@ -1,10 +1,26 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthProvider";
 import { Link } from "react-router-dom";
 
 function Hero() {
   const { blogs } = useAuth();
+  const phrases = [
+  "your time.",
+  "your curiosity.",
+  "your perspective.",
+  "your next idea.",
+];
+
+const [phraseIndex, setPhraseIndex] = useState(0);
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    setPhraseIndex((prev) => (prev + 1) % phrases.length);
+  }, 2800);
+
+  return () => clearInterval(interval);
+}, []);
 
   if (!blogs || blogs.length === 0) {
     return (
@@ -26,10 +42,12 @@ function Hero() {
           <div>
             <p className="cb-eyebrow">THE BLOGSPHERE JOURNAL</p>
             <h1>
-              Stories worth
-              <br />
-              <span>your time.</span>
-            </h1>
+  Stories worth
+  <br />
+  <span key={phraseIndex} className="cb-animated-word">
+    {phrases[phraseIndex]}
+  </span>
+</h1>
           </div>
 
           <p className="cb-hero-description">

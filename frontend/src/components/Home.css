@@ -571,3 +571,305 @@
     padding: 22px;
   }
 }
+
+
+/* =========================================
+   BLOGSPHERE - HOME PAGE DARK THEME
+   Original light theme remains unchanged
+========================================= */
+
+/* Hero section */
+.dark .cb-hero {
+  background: #171717;
+  color: #f5f1e8;
+}
+
+.dark .cb-hero-loading {
+  color: #a1a1aa;
+}
+
+.dark .cb-hero-intro,
+.dark .cb-picks-heading,
+.dark .cb-pick-item,
+.dark .cb-hero-footer {
+  border-color: #383838;
+}
+
+.dark .cb-eyebrow,
+.dark .cb-pick-info span {
+  color: #c18a65;
+}
+
+.dark .cb-hero-intro h1,
+.dark .cb-picks-heading h2,
+.dark .cb-pick-info h3 {
+  color: #f5f1e8;
+}
+
+.dark .cb-hero-intro h1 span {
+  color: #c18a65;
+}
+
+.dark .cb-hero-description,
+.dark .cb-pick-info p {
+  color: #a1a1aa;
+}
+
+.dark .cb-pick-number {
+  color: #777777;
+}
+
+.dark .cb-pick-item:hover h3,
+.dark .cb-explore-link {
+  color: #c18a65;
+}
+
+.dark .cb-hero-footer {
+  color: #858585;
+}
+
+/* Devotional section */
+.dark .devotional-section {
+  background: #1e1e1e;
+}
+
+.dark .devotional-heading h2,
+.dark .devotional-card-content h3 {
+  color: #f5f1e8;
+}
+
+.dark .devotional-heading h2 span {
+  color: #c18a65;
+}
+
+.dark .devotional-description {
+  color: #a1a1aa;
+}
+
+.dark .devotional-view-all {
+  color: #c18a65;
+}
+
+.dark .devotional-card {
+  background: #252525;
+  border-color: #383838;
+}
+
+.dark .devotional-image span {
+  background: #333333;
+  color: #c18a65;
+}
+
+.dark .devotional-card-content p {
+  color: #c18a65;
+}
+
+.dark .devotional-card-content > span {
+  color: #b0a08f;
+}
+
+/* Creator section */
+.dark .creator-section {
+  background: #171717;
+}
+
+.dark .creator-heading h2 {
+  color: #f5f1e8;
+}
+
+.dark .creator-heading h2 span {
+  color: #c18a65;
+}
+
+.dark .creator-description {
+  color: #a1a1aa;
+}
+
+.dark .creator-view-all {
+  color: #c18a65;
+}
+
+.dark .creator-card {
+  background: #252525;
+  border-color: #383838;
+}
+
+.dark .creator-card:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.dark .creator-number {
+  color: #c18a65;
+}
+
+.dark .creator-avatar {
+  background: #333333;
+  border-color: #3b3b3b;
+}
+
+.dark .creator-avatar span {
+  color: #c18a65;
+}
+
+.dark .creator-card h3 {
+  color: #f5f1e8;
+}
+
+.dark .creator-role {
+  color: #a1a1aa;
+}
+
+.dark .creator-card-bottom {
+  border-color: #444444;
+  color: #c18a65;
+}
+
+
+/* =========================================
+   BLOGSPHERE HERO - PREMIUM INTRO DESIGN
+========================================= */
+
+/* Headline hover animation */
+.cb-hero-intro h1 {
+  cursor: default;
+}
+
+.cb-hero-intro h1 span {
+  display: inline-block;
+  position: relative;
+  transition:
+    color 0.4s ease,
+    transform 0.4s ease,
+    letter-spacing 0.4s ease;
+}
+
+.cb-hero-intro h1 span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: #a47758;
+  transition: width 0.45s ease;
+}
+
+.cb-hero-intro h1:hover span {
+  transform: translateX(10px);
+  letter-spacing: -1px;
+  color: #b48665;
+}
+
+.cb-hero-intro h1:hover span::after {
+  width: 100%;
+}
+
+/* Right side description */
+.cb-hero-description {
+  position: relative;
+  max-width: 410px;
+  padding: 18px 0 18px 25px;
+  border-left: 2px solid #a47758;
+  color: #625d55;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.85;
+  letter-spacing: 0.2px;
+  transition: all 0.35s ease;
+}
+
+.cb-hero-description::before {
+  content: "A JOURNAL FOR THE CURIOUS";
+  display: block;
+  color: #a47758;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.cb-hero-description:hover {
+  padding-left: 34px;
+  border-left-width: 4px;
+  color: #a47758;
+}
+
+/* Dark theme */
+.dark .cb-hero-intro h1:hover span {
+  color: #d4a17c;
+}
+
+.dark .cb-hero-intro h1 span::after {
+  background: #c18a65;
+}
+
+.dark .cb-hero-description {
+  color: #c2bdb4;
+  border-left-color: #c18a65;
+}
+
+.dark .cb-hero-description::before {
+  color: #c18a65;
+}
+
+.dark .cb-hero-description:hover {
+  color: #e2b18c;
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+  .cb-hero-intro h1:hover span {
+    transform: translateX(5px);
+  }
+
+  .cb-hero-description {
+    font-size: 16px;
+    padding: 12px 0 12px 18px;
+    line-height: 1.7;
+  }
+
+  .cb-hero-description:hover {
+    padding-left: 23px;
+  }
+}
+
+/* Animated rotating hero headline */
+
+.cb-hero-intro h1 {
+  overflow: visible;
+}
+
+.cb-animated-word {
+  display: inline-block;
+  min-height: 1.15em;
+  transform-origin: left center;
+  animation: wordEnter 0.75s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes wordEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-45px);
+    filter: blur(7px);
+  }
+
+  65% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .cb-animated-word {
+    animation: none;
+  }
+}
+
